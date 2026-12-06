@@ -1,16 +1,9 @@
-# RPG Resume Starter (Full UI)
+# Chris Arruda’s RPG Résumé
 
-Open `index.html` in your browser. Edit `data.js` to customize content. No build tools required.
+An Information Systems portfolio styled like a JRPG character sheet. [Play the live portfolio](https://chrisarruda.github.io/rpg_resume_full/).
 
-## Keyboard
-- 1 2 3 4 5 switch sections
-- Left and Right arrows cycle tabs
-- Enter activates focused buttons
+- No build tools required. Run `python -m http.server 8000` in the repository, then open `http://localhost:8000/`. Serve the files over HTTP so the JavaScript modules can load.
+- `data.js` holds the projects, experience, and skill examples. Edit the hero and primary links in `index.html`.
+- `staffing-model.html` describes an academic model using a reconstructed diagram, not work or customer data.
+- Press 1–5 to jump to a section. With the section menu focused, use J/K or the arrow keys to cycle.
 
-## Customize
-- Replace the `.portrait` with an `<img src="avatar.png" alt="Your avatar">`
-- Add `resumePdf: "your_resume.pdf"` in `data.js` to enable the download button
-- Add project links in `quests`
-
-## Deploy
-- Drag the folder into Netlify, Vercel, or GitHub Pages

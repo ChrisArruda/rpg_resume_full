@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="258" viewBox="0 0 720 258" role="img" aria-labelledby="title desc">
+  <title id="title">Staffing allocation model</title>
+  <desc id="desc">Ticket demand and capacity assumptions enter Excel Solver. Solver makes a binary vendor decision and outputs ticket allocations, spare capacity, and any shortage.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#8fd14f"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="256" rx="16" fill="#111116" stroke="#343441" stroke-width="2"/>
+  <g fill="#1d1d25" stroke="#444453" stroke-width="2">
+    <rect x="18" y="66" width="200" height="132" rx="10"/>
+    <rect x="260" y="66" width="200" height="132" rx="10"/>
+    <rect x="502" y="66" width="200" height="132" rx="10"/>
+  </g>
+  <g stroke="#8fd14f" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M225 132h25"/>
+    <path d="M467 132h25"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="19" fill="#eeeef4">
+    <text x="30" y="37" fill="#8fd14f" font-weight="700">How Solver allocated tickets</text>
+    <g font-weight="700"><text x="34" y="101">Inputs</text><text x="276" y="101">Decision</text><text x="518" y="101">Outputs</text></g>
+    <g font-size="17" fill="#c6c6d3">
+      <text x="34" y="133">Ticket demand</text><text x="34" y="161">Staff capacity</text>
+      <text x="276" y="133">Vendor on or off</text><text x="276" y="161">Assign tickets</text>
+      <text x="518" y="129">Tickets assigned</text><text x="518" y="154">Spare capacity</text><text x="518" y="179">Unassigned tickets</text>
+    </g>
+    <text x="30" y="234" font-size="15" fill="#c6c6d3">Model schematic • no original workbook data</text>
+  </g>
+</svg>

@@ -1,255 +1,88 @@
 import { data } from './data.js';
 
-// Debug: Verify data is loaded correctly
-console.log('Script initialized with data:', {
-  contact: data.contact,
-  resumePdf: data.resumePdf,
-  hasQuests: data.quests?.length > 0
-});
-
-// Helpers
-const clamp = (n, min=0, max=100) => Math.max(min, Math.min(max, n));
-const $ = (sel, root=document) => root.querySelector(sel);
-const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
-const toId = (s) => s.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
-
-// Mount HUD
-$('#playerName').textContent = data.name;
-$('#level').textContent = data.level;
-$('#className').textContent = data.className;
-$('#hpBar').style.width = clamp(data.hp) + '%';
-$('#mpBar').style.width = clamp(data.mp) + '%';
-
-// Stats
-const statsList = $('#statsList');
-data.stats.forEach(s => {
-  const li = document.createElement('li');
-  li.innerHTML = `<span>${s.label}</span><span class="meter"><span style="width:${clamp(s.value)}%"></span></span>`;
-  statsList.appendChild(li);
-});
-
-// Inventory
-const invList = $('#inventoryList');
-data.inventory.forEach(i => {
-  const li = document.createElement('li');
-  li.textContent = i;
-  invList.appendChild(li);
-});
-
-// Quests
-const questList = $('#questList');
-if (data.quests && Array.isArray(data.quests)) {
-  console.log(`Found ${data.quests.length} quests`);
-  
-  data.quests.forEach((q, index) => {
-    const li = document.createElement('li');
-    li.className = 'quest';
-    
-    // Ensure we have a valid link
-    const hasValidLink = q.link && typeof q.link === 'string' && q.link.trim() !== '' && q.link.trim() !== '#';
-    const link = hasValidLink ? q.link.trim() : null;
-    
-    console.log(`Quest ${index + 1}:`, {
-      title: q.title,
-      hasLink: !!q.link,
-      validLink: hasValidLink,
-      link: link
-    });
-    
-    li.innerHTML = `
-      <div class="quest__top">
-        <strong>${q.title || 'Untitled Quest'}</strong>
-        ${q.difficulty ? `<span class="quest__meta">Difficulty ${q.difficulty}</span>` : ''}
-      </div>
-      ${q.summary ? `<div class="quest__meta">${q.summary}</div>` : ''}
-      ${q.skills && q.skills.length ? `<div class="quest__meta">Loot: ${q.skills.join(', ')}</div>` : ''}
-      ${hasValidLink ? 
-        `<a class="btn btn--ghost view-project" 
-            href="${link}" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            data-link="${link}">View Project</a>` : 
-        '<span class="quest__soon">Coming Soon</span>'
-      }
-    `;
-    
-    questList.appendChild(li);
-  });
-}
-
-// Guilds
-const guildList = $('#guildList');
-if (data.guilds && Array.isArray(data.guilds)) {
-  data.guilds.forEach(g => {
-    const li = document.createElement('li');
-    li.className = 'guild';
-    li.innerHTML = `
-      <div>
-        <div class="guild__name">${g.name || 'Untitled Guild'}</div>
-        <div class="guild__role">${[g.role, g.dates, g.location].filter(Boolean).join(' • ')}</div>
-      </div>
-    `;
-    guildList.appendChild(li);
-  });
-}
-
-// Overview
-$('#bioText').textContent = data.bio || 'No bio available';
-const tree = $('#skillTree');
-if (data.skillTree && Array.isArray(data.skillTree)) {
-  data.skillTree.forEach(s => {
-    const li = document.createElement('li');
-    li.innerHTML = `<span>${s.name || 'Skill'}</span><span class="meter"><span style="width:${clamp(s.value || 0)}%"></span></span>`;
-    tree.appendChild(li);
-  });
-}
-
-// Achievements
-const badgesList = $('#badgesList');
-if (data.badges && Array.isArray(data.badges)) {
-  data.badges.forEach(b => {
-  const li = document.createElement('li');
-  li.className = 'badge';
-  li.innerHTML = `<span class="dot"></span><span>${b.name}</span>`;
-  badgesList.appendChild(li);
-  });
-}
-
-// Resume
-const resumeBtn = $('#downloadResume');
-if (data.resumePdf && data.resumePdf.trim() !== '') {
-  // Use the path as is without modifying it
-  const resumeUrl = data.resumePdf.trim();
-  
-  console.log('Setting up resume download with URL:', resumeUrl);
-  
-  // Set the download attribute to the filename only
-  const filename = resumeUrl.split('/').pop().split('?')[0];
-  resumeBtn.href = resumeUrl;
-  resumeBtn.download = filename;
-  
-  resumeBtn.addEventListener('click', async (e) => {
-    try {
-      console.log('Checking resume availability:', resumeUrl);
-      const response = await fetch(resumeUrl, { 
-        method: 'HEAD',
-        cache: 'no-cache'
-      });
-      
-      if (!response.ok) {
-        console.error('Resume not found at:', resumeUrl);
-        throw new Error('Resume not found');
-      }
-      console.log('Resume found, proceeding with download');
-      // Let the default download behavior happen
-    } catch (error) {
-      console.error('Error accessing resume:', error);
-      e.preventDefault();
-      const originalText = resumeBtn.textContent;
-      resumeBtn.textContent = 'Resume not found';
-      setTimeout(() => resumeBtn.textContent = originalText, 2000);
-    }
-  });
-} else {
-  console.warn('No resumePdf specified in data.js');
-  resumeBtn.setAttribute('aria-disabled', 'true');
-  resumeBtn.textContent = 'Resume not available';
-  resumeBtn.removeAttribute('href');
-}
-
-// Contact - Start Quest Button
-const contactBtn = $('#contactBtn');
-if (data.contact?.email) {
-  const email = data.contact.email.trim();
-  console.log('Setting up contact button with email:', email);
-  
-  contactBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    const subject = 'Project inquiry from your site';
-    const body = `Hi Chris,
-
-I came across your portfolio and wanted to discuss a potential project.
-
-Project Details:
-- Timeline: 
-- Budget: 
-- Description: 
-
-Looking forward to hearing from you!`;
-    
-    const mailtoUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    console.log('Opening mailto link:', mailtoUrl);
-    window.location.href = mailtoUrl;
-  });
-} else {
-  console.warn('No contact email found in data.js');
-  contactBtn.setAttribute('aria-disabled', 'true');
-  contactBtn.textContent = 'Contact not available';
-  contactBtn.removeAttribute('href');
-}
-
-// Copy Email Button
-const copyEmailBtn = $('#copyEmail');
-if (data.contact?.email) {
-  const email = data.contact.email.trim();
-  copyEmailBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      const originalText = copyEmailBtn.textContent;
-      copyEmailBtn.textContent = 'Copied!';
-      setTimeout(() => copyEmailBtn.textContent = originalText, 2000);
-    } catch (err) {
-      console.error('Failed to copy email:', err);
-      const originalText = copyEmailBtn.textContent;
-      copyEmailBtn.textContent = 'Copy failed';
-      setTimeout(() => copyEmailBtn.textContent = originalText, 2000);
-    }
-  });
-} else {
-  copyEmailBtn.setAttribute('aria-disabled', 'true');
-  copyEmailBtn.textContent = 'Email not available';
-}
-
-// Tabs and keyboard navigation
-const sections = ['#character','#quests','#guilds','#overview','#achievements'];
-const focusSection = (idx) => {
-  const target = document.querySelector(sections[idx]);
-  if (!target) return;
-  
-  // Update URL without adding to browser history
-  history.replaceState(null, '', sections[idx]);
-  
-  // Smooth scroll to section
-  target.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
-  
-  // Update active tab
-  $$('.tab').forEach((t, i) => {
-    t.classList.toggle('is-active', i === idx);
-    t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
-  });
-  
-  // Focus the target for keyboard navigation
-  target.focus({ preventScroll: true });
+const $ = (s) => document.querySelector(s);
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
 };
-$$('.tab').forEach((btn, i) => {
-  btn.addEventListener('click', () => focusSection(i));
+function link(text, href, cls = 'btn btn--ghost') {
+  const a = el('a', text, cls);
+  a.href = href;
+  return a;
+}
+
+for (const tool of data.inventory) $('#inventoryList').append(el('li', tool));
+for (const item of data.quests) {
+  const card = el('li', '', 'quest');
+  card.append(el('h3', item.title), el('p', item.summary, 'quest__meta'));
+  if (item.skills.length) card.append(el('p', 'Tools: ' + item.skills.join(', '), 'quest__meta'));
+  card.append(link(item.label, item.href));
+  $('#questList').append(card);
+}
+for (const job of data.guilds) {
+  const card = el('li', '', 'guild');
+  const content = el('div');
+  content.append(el('h3', job.name), el('p', job.role, 'guild__role'));
+  if (job.dates) content.append(el('p', job.dates, 'guild__role'));
+  if (job.detail) content.append(el('p', job.detail));
+  card.append(content);
+  $('#guildList').append(card);
+}
+for (const skill of data.skillTree) {
+  const item = el('li');
+  item.append(el('strong', skill.name), el('span', skill.example));
+  $('#skillTree').append(item);
+}
+for (const badge of data.badges) $('#badgesList').append(el('li', badge, 'badge'));
+
+const copy = $('#copyEmail');
+if (navigator.clipboard?.writeText) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(data.email);
+      $('#copyStatus').textContent = 'Email copied.';
+    } catch {
+      $('#copyStatus').textContent = 'Could not copy. Use the Contact link instead.';
+    }
+  });
+}
+
+const navLinks = Array.from(document.querySelectorAll('.tab'));
+const setCurrent = () => {
+  const matching = navLinks.find((a) => a.hash === location.hash);
+  for (const a of navLinks) {
+    if (a === (matching || navLinks[0])) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  }
+};
+window.addEventListener('hashchange', setCurrent);
+setCurrent();
+// Native anchor navigation preserves deep links and browser history.
+if (location.hash) {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) requestAnimationFrame(() => target.scrollIntoView());
+}
+document.addEventListener('keydown', (event) => {
+  const { key, target } = event;
+  if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
+      target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+  const index = navLinks.findIndex((a) => a.hasAttribute('aria-current'));
+  let next = ['1','2','3','4','5'].indexOf(key);
+  if (next < 0) {
+    if (!target?.closest?.('nav[aria-label="Portfolio sections"]')) return;
+    if (['ArrowRight', 'j', 'J'].includes(key)) next = (index + 1) % navLinks.length;
+    if (['ArrowLeft', 'k', 'K'].includes(key)) next = (index - 1 + navLinks.length) % navLinks.length;
+  }
+  if (next < 0 || !navLinks[next]) return;
+  event.preventDefault();
+  navLinks[next].click();
+  if (['1','2','3','4','5'].includes(key)) {
+    document.getElementById(navLinks[next].hash.slice(1))?.focus({preventScroll: true});
+  } else {
+    navLinks[next].focus({preventScroll: true});
+  }
 });
 
-window.addEventListener('keydown', (e) => {
-  const keyIndex = ['1','2','3','4','5'].indexOf(e.key);
-  if (keyIndex >= 0){ focusSection(keyIndex); }
-  if (['ArrowRight','l','L'].includes(e.key)){
-    const current = $$('.tab').findIndex(t => t.classList.contains('is-active'));
-    focusSection((current + 1) % sections.length);
-  }
-  if (['ArrowLeft','h','H'].includes(e.key)){
-    const current = $$('.tab').findIndex(t => t.classList.contains('is-active'));
-    focusSection((current - 1 + sections.length) % sections.length);
-  }
-});
-
-// Initial mount
-focusSection(0);

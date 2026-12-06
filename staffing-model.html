@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Staffing with Excel Solver | Chris Arruda</title>
+  <meta name="description" content="A student case study on comparing in-house and outsourced IT support capacity with Excel Solver.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .case-study { width: min(100% - 2rem, 52rem); margin: 2rem auto 4rem; }
+    .case-study a { color: var(--accent, #8fd14f); }
+    .case-hero { margin: 1.5rem 0; }
+    .case-hero h1 { margin: .25rem 0 .5rem; line-height: 1.2; }
+    .case-kicker { font: 700 .85rem var(--mono, monospace); color: var(--accent, #8fd14f); }
+    .case-section { margin: 1rem 0; }
+    .case-section h2 { margin: 0 0 .5rem; }
+    .case-section p { margin: .5rem 0; }
+    .case-figure { margin: 1rem 0 0; }
+    .case-figure img { display: block; width: 100%; height: auto; }
+    .case-figure figcaption { font-size: .9rem; color: var(--muted, #a6a6b3); margin-top: .5rem; }
+  </style>
+</head>
+<body>
+  <main class="case-study">
+    <a href="index.html#quests">← Back to Projects / Quests</a>
+    <header class="case-hero">
+      <p class="case-kicker">QUEST LOG / COURSE PROJECT</p>
+      <h1>IT Staffing with Excel Solver</h1>
+      <p>I turned an IT support staffing recommendation into an allocation model to see whether it could cover projected ticket demand without using all available internal capacity.</p>
+    </header>
+    <section class="panel case-section" aria-labelledby="decision">
+      <h2 id="decision">The decision</h2>
+      <p>Should support be outsourced or handled through a hybrid staffing plan? I used Excel Solver to model the vendor decision and determine how much ticket volume to assign to internal staff and the vendor within their capacity limits.</p>
+    </section>
+    <section class="panel case-section" aria-labelledby="model">
+      <h2 id="model">How the model worked</h2>
+      <p>The vendor cost was a flat fee, so I used a binary decision: off (0) or on (1). With the vendor off, the model could not assign it tickets. With it on, Solver could split work between the vendor and internal staff. A penalty discouraged leaving tickets uncovered.</p>
+      <figure class="case-figure">
+        <img src="staffing-model.svg" alt="Projected ticket demand enters Excel Solver. Solver uses internal capacity and a flat-fee vendor switch to allocate tickets, leaving any uncovered tickets visible." width="720" height="258">
+        <figcaption>Reconstructed model schematic. No original workbook or input values are shown.</figcaption>
+      </figure>
+    </section>
+    <section class="panel case-section" aria-labelledby="result">
+      <h2 id="result">What the result showed</h2>
+      <p>The solved class scenario left <strong>zero tickets unassigned</strong> and some internal capacity available. Raising the shortage penalty did not change the selected allocation in that test because there was already no shortage to penalize.</p>
+      <p>That spare capacity matters for events like a callout or an unexpected increase in demand. Zero unassigned tickets describes the modeled scenario, not a guarantee of live service levels.</p>
+    </section>
+  </main>
+</body>
+</html>
