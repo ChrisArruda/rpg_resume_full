@@ -1,4 +1,4 @@
-import { data } from './data.js';
+import { data } from './data.js?v=20261206';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, text, cls) => {
