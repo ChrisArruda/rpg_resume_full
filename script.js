@@ -69,20 +69,9 @@ document.addEventListener('keydown', (event) => {
   const { key, target } = event;
   if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
       target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
-  const index = navLinks.findIndex((a) => a.hasAttribute('aria-current'));
-  let next = ['1','2','3','4','5'].indexOf(key);
-  if (next < 0) {
-    if (!target?.closest?.('nav[aria-label="Portfolio sections"]')) return;
-    if (['ArrowRight', 'j', 'J'].includes(key)) next = (index + 1) % navLinks.length;
-    if (['ArrowLeft', 'k', 'K'].includes(key)) next = (index - 1 + navLinks.length) % navLinks.length;
-  }
-  if (next < 0 || !navLinks[next]) return;
+  const index = ['1','2','3','4','5'].indexOf(key);
+  if (index < 0 || !navLinks[index]) return;
   event.preventDefault();
-  navLinks[next].click();
-  if (['1','2','3','4','5'].includes(key)) {
-    document.getElementById(navLinks[next].hash.slice(1))?.focus({preventScroll: true});
-  } else {
-    navLinks[next].focus({preventScroll: true});
-  }
+  navLinks[index].click();
+  document.getElementById(navLinks[index].hash.slice(1))?.focus({preventScroll: true});
 });
-
