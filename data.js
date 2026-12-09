@@ -21,6 +21,17 @@ export const data = {
       "label": "Read case study"
     },
     {
+      "title": "The E-porium SQL Case Study",
+      "summary": "Explore a relational model and two SQL queries for comparing prices within categories and measuring units sold across a fictional retailer’s catalog.",
+      "skills": [
+        "SQL",
+        "Database design",
+        "Aggregation"
+      ],
+      "href": "./e-porium.html",
+      "label": "Read SQL case study"
+    },
+    {
       "title": "Discord Bot Starter",
       "summary": "Built a Python Discord bot with games, user profiles, and optional NFL notifications. The public starter runs without preloaded server or user data.",
       "skills": [
@@ -49,7 +60,7 @@ export const data = {
       "name": "InfoCheck Solutions",
       "role": "In-House Researcher · previously Floater and Team Lead",
       "dates": "May 2025–Present",
-      "detail": "Review and verify court records, track work in Excel, and train researchers on filtering and reporting guidelines."
+      "detail": "Verify court records and explain findings in client-ready reports. Created an Excel work-assignment tracker and reporting guidelines the research team still uses, and trained researchers to apply those standards."
     },
     {
       "name": "UPS",
