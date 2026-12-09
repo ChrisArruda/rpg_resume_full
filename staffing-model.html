@@ -26,15 +26,15 @@
     <header class="case-hero">
       <p class="case-kicker">QUEST LOG / COURSE PROJECT</p>
       <h1>IT Staffing with Excel Solver</h1>
-      <p>I turned an IT support staffing recommendation into an allocation model to see whether it could cover projected ticket demand without using all available internal capacity.</p>
+      <p>Our class team turned an IT support staffing recommendation into an allocation model to test whether it could cover projected ticket demand while keeping some internal capacity in reserve.</p>
     </header>
     <section class="panel case-section" aria-labelledby="decision">
       <h2 id="decision">The decision</h2>
-      <p>Should support be outsourced or handled through a hybrid staffing plan? I used Excel Solver to model the vendor decision and determine how much ticket volume to assign to internal staff and the vendor within their capacity limits.</p>
+      <p>Should support be outsourced or handled through a hybrid staffing plan? We used Excel Solver to model the vendor decision and determine how much ticket volume to assign to internal staff and the vendor within their capacity limits.</p>
     </section>
     <section class="panel case-section" aria-labelledby="model">
       <h2 id="model">How the model worked</h2>
-      <p>The vendor cost was a flat fee, so I used a binary decision: off (0) or on (1). With the vendor off, the model could not assign it tickets. With it on, Solver could split work between the vendor and internal staff. A penalty discouraged leaving tickets uncovered.</p>
+      <p>The vendor cost was a flat fee, so we used a binary decision: off (0) or on (1). With the vendor off, the model could not assign it tickets. With it on, Solver could split work between the vendor and internal staff. A penalty discouraged leaving tickets uncovered.</p>
       <figure class="case-figure">
         <img src="staffing-model.svg" alt="Projected ticket demand enters Excel Solver. Solver uses internal capacity and a flat-fee vendor switch to allocate tickets, leaving any uncovered tickets visible." width="720" height="258">
         <figcaption>Reconstructed model schematic. No original workbook or input values are shown.</figcaption>
@@ -43,6 +43,7 @@
     <section class="panel case-section" aria-labelledby="result">
       <h2 id="result">What the result showed</h2>
       <p>The solved class scenario left <strong>zero tickets unassigned</strong> and some internal capacity available. Raising the shortage penalty did not change the selected allocation in that test because there was already no shortage to penalize.</p>
+      <p>In our presentation, I explained why overnight coverage made the vendor necessary in the model and recommended piloting the hybrid plan while comparing the costs of hiring or transferring an overnight technician.</p>
       <p>That spare capacity matters for events like a callout or an unexpected increase in demand. Zero unassigned tickets describes the modeled scenario, not a guarantee of live service levels.</p>
     </section>
   </main>
